@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Small Business Outreach Playbook &amp; 10-Shop Tracker</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --ink: #1e1916;
+      --muted: #5c534c;
+      --border: #e5ddd0;
+      --accent: #c85224;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 18px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    .sub { color: var(--muted); margin: 0 0 24px; font-size: 14px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 17px; }
+    .script {
+      background: #faf5ef;
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.ghost {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: #f4eee4;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    input[type="text"] {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 5px 6px;
+      border-radius: 6px;
+      font: inherit;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fffaf5;
+    }
+    .chk-cell { text-align: center; }
+    input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Outreach Playbook &amp; 10-Business Tracker</h1>
+    <p class="sub">Start with the Vibes manager, offer the smallest thing they'll pay for, then repeat with 10 nearby businesses. All edits auto-save in your browser.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="tag">Step 1 · Vibes Manager Opener</div>
+        <h2>Lead with the 2-minute demo</h2>
+        <div class="script">
+          “Hi, it’s Karthik. We spoke earlier about a website for Vibes. I’ve built a short demo. Could I show it to you for two minutes? I’d like to understand how you update your menu and how orders reach the counter today.”
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tag">Step 2 · Smallest Paid Offer</div>
+        <h2>Match the offer to their bottleneck</h2>
+        <ul style="margin:6px 0 0; padding-left:18px; font-size:13.5px;">
+          <li><strong>Menu updates hurt?</strong> Offer a mobile menu with a permanent QR code + monthly price updates.</li>
+          <li><strong>Counter orders hurt?</strong> Show the live barista KDS workflow.</li>
+        </ul>
+        <div class="script">
+          “Would you like me to send you a quote for that?”
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tag">Step 3 · After First Delivery</div>
+        <h2>Lock in proof &amp; referrals</h2>
+        <p style="font-size:13.5px; color:#5c534c; margin:6px 0;">
+          Once the first client goes live smoothly, ask for:
+        </p>
+        <ul style="margin:4px 0 0; padding-left:18px; font-size:13.5px;">
+          <li>A 2-sentence testimonial for your portfolio</li>
+          <li>An introduction to one other nearby café or shop owner</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <strong style="font-size:16px;">10 Nearby Businesses Tracker</strong>
+      <div style="display:flex; gap:8px;">
+        <button class="ghost" onclick="exportCSV()">Export CSV</button>
+        <button class="ghost" onclick="resetRows()">Reset Defaults</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px;">#</th>
+            <th>Business Name</th>
+            <th>Owner / Contact</th>
+            <th>Specific Reason to Contact</th>
+            <th class="chk-cell">Replied</th>
+            <th class="chk-cell">Watched Demo</th>
+            <th class="chk-cell">Requested Quote</th>
+            <th>Notes / Next Step</th>
+          </tr>
+        </thead>
+        <tbody id="trackerBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'karthik_outreach_10_v1';
+    const defaultRows = [
+      { name: 'Vibes Café', contact: 'Manager (prior chat)', reason: 'Follow up with 30s mobile menu & counter order demo', replied: false, watched: false, quote: false, notes: 'Show 2-min demo first' },
+      { name: '', contact: '', reason: 'Example: Posts seasonal menu on Instagram — ask how walk-ins find the latest prices', replied: false, watched: false, quote: false, notes: '' },
+      { name: '', contact: '', reason: '', replied: false, watched: false, quote: false, notes: '' },
+      { name: '', contact: '', reason: '', replied: false, watched: false, quote: false, notes: '' },
+      { name: '', contact: '', reason: '', replied: false, watched: false, quote: false, notes: '' },
+      { name: '', contact: '', reason: '', replied: false, watched: false, quote: false, notes: '' },
+      { name: '', contact: '', reason: '', replied: false, watched: false, quote: false, notes: '' },
+      { name: '', contact: '', reason: '', replied: false, watched: false, quote: false, notes: '' },
+      { name: '', contact: '', reason: '', replied: false, watched: false, quote: false, notes: '' },
+      { name: '', contact: '', reason: '', replied: false, watched: false, quote: false, notes: '' },
+      { name: '', contact: '', reason: '', replied: false, watched: false, quote: false, notes: '' }
+    ];
+
+    function loadRows() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : structuredClone(defaultRows);
+      } catch {
+        return structuredClone(defaultRows);
+      }
+    }
+
+    function saveRows(rows) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
+    }
+
+    let rows = loadRows();
+
+    function render() {
+      const tbody = document.getElementById('trackerBody');
+      tbody.innerHTML = '';
+      rows.forEach((r, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${i === 0 ? '★' : i}</td>
+          <td><input type="text" value="${escapeHtml(r.name)}" placeholder="Café / shop name" oninput="updateField(${i}, 'name', this.value)" /></td>
+          <td><input type="text" value="${escapeHtml(r.contact)}" placeholder="Owner name / WhatsApp" oninput="updateField(${i}, 'contact', this.value)" /></td>
+          <td><input type="text" value="${escapeHtml(r.reason)}" placeholder="Specific observation..." oninput="updateField(${i}, 'reason', this.value)" /></td>
+          <td class="chk-cell"><input type="checkbox" ${r.replied ? 'checked' : ''} onchange="updateField(${i}, 'replied', this.checked)" /></td>
+          <td class="chk-cell"><input type="checkbox" ${r.watched ? 'checked' : ''} onchange="updateField(${i}, 'watched', this.checked)" /></td>
+          <td class="chk-cell"><input type="checkbox" ${r.quote ? 'checked' : ''} onchange="updateField(${i}, 'quote', this.checked)" /></td>
+          <td><input type="text" value="${escapeHtml(r.notes)}" placeholder="Next follow-up..." oninput="updateField(${i}, 'notes', this.value)" /></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function escapeHtml(s) {
+      return (s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    }
+
+    function updateField(idx, key, val) {
+      rows[idx][key] = val;
+      saveRows(rows);
+    }
+
+    function resetRows() {
+      rows = structuredClone(defaultRows);
+      saveRows(rows);
+      render();
+    }
+
+    function exportCSV() {
+      const header = ['Index', 'Business Name', 'Owner / Contact', 'Specific Reason', 'Replied', 'Watched Demo', 'Requested Quote', 'Notes'];
+      const lines = [header.join(',')];
+      rows.forEach((r, i) => {
+        const vals = [i === 0 ? 'Vibes' : i, r.name, r.contact, r.reason, r.replied, r.watched, r.quote, r.notes]
+          .map(v => `"${String(v ?? '').replace(/"/g, '""')}"`);
+        lines.push(vals.join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'outreach-tracker.csv';
+      a.click();
+    }
+
+    render();
+  </script>
+</body>
+</html>

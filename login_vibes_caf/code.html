@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibes Café - Portal Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Montserrat', sans-serif; }
+    .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+  </style>
+</head>
+<body class="bg-[#1c1c17] text-[#fcf9f1] min-h-screen flex items-center justify-center p-4">
+  <div class="max-w-md w-full bg-[#271310] border border-[#3e2723] rounded-2xl shadow-2xl p-8 relative overflow-hidden">
+    <div class="absolute -right-12 -top-12 w-40 h-40 bg-[#ef6e22]/10 rounded-full blur-2xl"></div>
+
+    <div class="text-center mb-8 relative z-10">
+      <div class="w-16 h-16 rounded-full bg-[#ef6e22] text-white flex items-center justify-center mx-auto mb-3 shadow-lg shadow-[#ef6e22]/30">
+        <span class="material-symbols-outlined text-3xl">local_cafe</span>
+      </div>
+      <h1 class="font-serif text-3xl font-bold text-white mb-1">Vibes Café</h1>
+      <p class="text-xs text-[#d7ccc8] tracking-widest uppercase">Staff & Customer Portal</p>
+    </div>
+
+    <!-- Alert / notification -->
+    <div id="alertBox" class="hidden mb-6 p-3 rounded-xl text-xs font-semibold"></div>
+
+    <form id="loginForm" class="space-y-4 relative z-10" onsubmit="handleLogin(event)">
+      <div>
+        <label class="block text-xs font-medium text-[#d7ccc8] mb-1">Email Address</label>
+        <div class="relative">
+          <span class="material-symbols-outlined absolute left-3 top-2.5 text-[#a1887f] text-sm">mail</span>
+          <input type="email" id="email" required placeholder="name@vibescafe.com"
+            class="w-full bg-[#1b0b08] border border-[#4e342e] rounded-xl pl-9 pr-3 py-2.5 text-sm text-white placeholder-[#8d6e63] focus:outline-none focus:border-[#ef6e22] transition-colors" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-medium text-[#d7ccc8] mb-1">Password</label>
+        <div class="relative">
+          <span class="material-symbols-outlined absolute left-3 top-2.5 text-[#a1887f] text-sm">lock</span>
+          <input type="password" id="password" required placeholder="••••••••"
+            class="w-full bg-[#1b0b08] border border-[#4e342e] rounded-xl pl-9 pr-3 py-2.5 text-sm text-white placeholder-[#8d6e63] focus:outline-none focus:border-[#ef6e22] transition-colors" />
+        </div>
+      </div>
+
+      <button type="submit" id="submitBtn"
+        class="w-full bg-[#ef6e22] hover:bg-[#d85d18] text-white font-bold py-3 rounded-xl transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 mt-2">
+        <span>Sign In</span>
+        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+      </button>
+    </form>
+
+    <!-- Quick Demo Logins -->
+    <div class="mt-8 pt-6 border-t border-[#3e2723] relative z-10">
+      <p class="text-[11px] font-semibold text-[#a1887f] uppercase tracking-wider text-center mb-3">Quick Demo Access</p>
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="fillLogin('barista@vibescafe.com', 'barista@shift2026', '/worker')"
+          class="bg-[#3e2723] hover:bg-[#4e342e] text-[#fcf9f1] px-2.5 py-2 rounded-xl text-xs font-semibold text-center transition-colors">
+          ☕ Barista
+        </button>
+        <button onclick="fillLogin('admin@vibescafe.com', 'admin@secure2026', '/admin')"
+          class="bg-[#3e2723] hover:bg-[#4e342e] text-[#fcf9f1] px-2.5 py-2 rounded-xl text-xs font-semibold text-center transition-colors">
+          👑 Admin
+        </button>
+        <button onclick="fillLogin('customer@vibescafe.com', 'customer123', '/home')"
+          class="bg-[#3e2723] hover:bg-[#4e342e] text-[#fcf9f1] px-2.5 py-2 rounded-xl text-xs font-semibold text-center transition-colors">
+          🥐 Customer
+        </button>
+      </div>
+      <div class="text-center mt-6">
+        <a href="/home" class="text-xs text-[#ef6e22] hover:underline flex items-center justify-center gap-1">
+          <span class="material-symbols-outlined text-sm">arrow_back</span>
+          <span>Back to Customer Website</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let targetRedirect = '/home';
+
+    function fillLogin(email, password, redirect) {
+      document.getElementById('email').value = email;
+      document.getElementById('password').value = password;
+      targetRedirect = redirect;
+      showAlert('Credentials autofilled! Click "Sign In" or submit to proceed.', 'info');
+    }
+
+    function showAlert(msg, type = 'error') {
+      const el = document.getElementById('alertBox');
+      el.className = `mb-6 p-3 rounded-xl text-xs font-semibold ${
+        type === 'error' ? 'bg-red-950/80 border border-red-800 text-red-200' :
+        type === 'success' ? 'bg-emerald-950/80 border border-emerald-800 text-emerald-200' :
+        'bg-[#3e2723] border border-[#ef6e22]/40 text-[#ffcc80]'
+      }`;
+      el.innerText = msg;
+      el.classList.remove('hidden');
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const btn = document.getElementById('submitBtn');
+
+      btn.disabled = true;
+      btn.innerHTML = 'Signing in...';
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          showAlert(`Welcome back, ${data.user.name}! Redirecting...`, 'success');
+          localStorage.setItem('vibes_token', data.token);
+          localStorage.setItem('vibes_user', JSON.stringify(data.user));
+
+          if (data.user.role === 'admin') targetRedirect = '/admin';
+          else if (data.user.role === 'worker') targetRedirect = '/worker';
+          else targetRedirect = '/home';
+
+          setTimeout(() => {
+            window.location.href = targetRedirect;
+          }, 800);
+        } else {
+          showAlert(data.error || 'Authentication failed. Please verify credentials.', 'error');
+          btn.disabled = false;
+          btn.innerHTML = '<span>Sign In</span><span class="material-symbols-outlined text-sm">arrow_forward</span>';
+        }
+      } catch (err) {
+        showAlert('Network error connecting to login service.', 'error');
+        btn.disabled = false;
+        btn.innerHTML = '<span>Sign In</span><span class="material-symbols-outlined text-sm">arrow_forward</span>';
+      }
+    }
+  </script>
+</body>
+</html>

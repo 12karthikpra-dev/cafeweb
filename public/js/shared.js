@@ -510,8 +510,34 @@ async function submitCartOrder() {
   }
 }
 
-// Live SSE Stream Connector
+// Live Stream Connector (Local SSE on localhost + Supabase Realtime in production)
+const SUPABASE_URL = 'https://dxidezunxbjijwcdjosa.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_W7mkg44fRMaUZGvj_7jeHw_mJT5vNf8';
+
 function connectLiveUpdates(onEvent) {
+  const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+
+  // Always subscribe to Supabase Realtime broadcast channel when available
+  import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')
+    .then(({ createClient }) => {
+      const client = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+        auth: { persistSession: false }
+      });
+      client
+        .channel('kds-orders')
+        .on('broadcast', { event: '*' }, (msg) => {
+          if (onEvent && msg && msg.event) {
+            onEvent({ type: msg.event, data: msg.payload });
+          }
+        })
+        .subscribe();
+    })
+    .catch(() => {});
+
+  if (!isLocal) {
+    return null;
+  }
+
   const eventSource = new EventSource('/api/events');
   eventSource.onmessage = (e) => {
     try {
@@ -521,9 +547,7 @@ function connectLiveUpdates(onEvent) {
       console.error('SSE parse error:', err);
     }
   };
-  eventSource.onerror = () => {
-    // EventSource auto-reconnects
-  };
+  eventSource.onerror = () => {};
   return eventSource;
 }
 

@@ -4,6 +4,12 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# Build & Deploy Artifacts
+dist/
+.netlify/
+demo_recordings/
+*.db-journal
+
 # Environment & Local Configuration
 .env
 .env.local

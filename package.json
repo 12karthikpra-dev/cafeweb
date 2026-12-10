@@ -5,7 +5,8 @@
   "main": "server/app.js",
   "scripts": {
     "start": "node server/app.js",
-    "seed": "node server/seed.js"
+    "seed": "node server/seed.js",
+    "build": "node scripts/build-static.mjs"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

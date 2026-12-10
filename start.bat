@@ -1,12 +1,17 @@
 @echo off
 echo ===================================================
-echo     ☕ VIBES CAFE DUAL PLATFORM LAUNCHER
+echo     VIBES CAFE DUAL PLATFORM LAUNCHER
 echo ===================================================
 echo.
 echo Launching 2 Separate Websites:
 echo   1. Customer Website:        http://localhost:3000
 echo   2. Staff and Admin Portal:  http://localhost:3001
 echo.
+
+if not exist node_modules (
+    echo Installing dependencies...
+    npm install
+)
 
 node server/app.js
 if %errorlevel% neq 0 (

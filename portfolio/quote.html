@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One-Page Website Quote — Karthik</title>
+  <style>
+    :root {
+      --ink: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --accent: #c85224;
+      --bg: #f5f5f4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .toolbar button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .toolbar button.secondary {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid #d6d3d1;
+    }
+    .sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px 34px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.05);
+    }
+    [contenteditable="true"] {
+      outline: none;
+      border-bottom: 1px dashed transparent;
+      transition: border-color 0.15s;
+    }
+    [contenteditable="true"]:hover,
+    [contenteditable="true"]:focus {
+      border-bottom-color: var(--accent);
+      background: #fffaf5;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .header h1 {
+      margin: 0 0 4px;
+      font-size: 22px;
+    }
+    .meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+    }
+    .box-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .price-row:last-child { border-bottom: none; }
+    .price-val {
+      font-size: 18px;
+      font-weight: 700;
+    }
+    ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+    li { margin-bottom: 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      width: 34%;
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .signoff {
+      background: #fafaf9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 12.5px;
+    }
+    .sig-lines {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 22px;
+    }
+    .sig-line {
+      border-top: 1px solid #a8a29e;
+      padding-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { border: none; box-shadow: none; padding: 14px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="secondary" onclick="applyPreset('qr')">Preset: QR Menu Only</button>
+      <button class="secondary" onclick="applyPreset('orders')">Preset: Menu + Counter Orders</button>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <span style="font-size:12px; color:#57534e; align-self:center;">Click any text to edit before printing</span>
+      <button onclick="window.print()">Print / Save One-Page PDF</button>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="header">
+      <div>
+        <h1>Website Project Quote</h1>
+        <div style="color:#57534e;" contenteditable="true">Prepared by Karthik · Websites &amp; Maintenance for Small Businesses</div>
+      </div>
+      <div class="meta">
+        <div><strong>Prepared for:</strong> <span contenteditable="true">Vibes Café (Manager)</span></div>
+        <div><strong>Quote Date:</strong> <span contenteditable="true">10 Dec 2026</span></div>
+        <div><strong>Valid Until:</strong> <span contenteditable="true">24 Dec 2026</span></div>
+      </div>
+    </div>
+
+    <!-- Separated Pricing -->
+    <div class="grid-2">
+      <div class="box">
+        <div class="box-label">1. One-Time Build Fee</div>
+        <div class="price-row">
+          <span>Setup, Design &amp; Launch</span>
+          <span class="price-val" id="build-fee" contenteditable="true">₹[Amount]</span>
+        </div>
+        <div style="font-size:12px; color:#57534e; margin-top:4px;" contenteditable="true">
+          50% advance on scope agreement; 50% upon launch approval.
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-label">2. Monthly Maintenance Fee</div>
+        <div class="price-row">
+          <span>Ongoing Care &amp; Updates</span>
+          <span class="price-val" id="maint-fee" contenteditable="true">₹[Amount] / mo</span>
+        </div>
+        <div style="font-size:12px; color:#57534e; margin-top:4px;" contenteditable="true">
+          Starts after launch. Cancel anytime with 30 days notice.
+        </div>
+      </div>
+    </div>
+
+    <!-- Pages / Features -->
+    <div class="box" style="margin-bottom:16px;">
+      <div class="box-label">Pages &amp; Features Included</div>
+      <ul id="features-list" contenteditable="true">
+        <li>Mobile-first café menu page with categories &amp; search</li>
+        <li>Permanent QR code for tables &amp; counter (same link even when menu changes)</li>
+        <li>Fast price, item availability ("Sold Out"), and seasonal special updates</li>
+        <li>Branch info, hours, map link, and direct WhatsApp/call button</li>
+      </ul>
+    </div>
+
+    <!-- Terms & Responsibilities -->
+    <table>
+      <tr>
+        <th>Target Delivery Date</th>
+        <td contenteditable="true" id="delivery-date">Within 5–7 days after receiving final menu, prices, and photos + advance payment.</td>
+      </tr>
+      <tr>
+        <th>Photos &amp; Menu Details</th>
+        <td contenteditable="true">Supplied by the business owner (current item list, prices, descriptions, and dish/café photos via WhatsApp/Drive). Karthik formats, optimizes, and uploads everything.</td>
+      </tr>
+      <tr>
+        <th>Monthly Updates Included</th>
+        <td contenteditable="true" id="updates-included">Up to 4 menu/price/photo/offer updates per month (sent via WhatsApp, applied within 24 hours). Additional updates billed separately or quoted upfront.</td>
+      </tr>
+      <tr>
+        <th>Domain &amp; Hosting Costs</th>
+        <td contenteditable="true">Domain name (e.g., vibescafe.in, ~₹800–₹1,200/yr) is paid directly by the client in their own name. Standard static/app hosting is covered under the monthly maintenance fee (or client's account at cost if high-traffic).</td>
+      </tr>
+    </table>
+
+    <!-- Agreement -->
+    <div class="signoff">
+      <strong>Scope &amp; Advance Agreement:</strong> Custom work begins once both parties agree in writing (or WhatsApp confirmation) on the feature list above, delivery timeline, and the 50% build advance. Any new pages or custom integrations requested after launch will be quoted separately before work starts.
+      <div class="sig-lines">
+        <div class="sig-line">Client Approval &amp; Date</div>
+        <div class="sig-line">Karthik &amp; Date</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function applyPreset(type) {
+      const list = document.getElementById('features-list');
+      const delivery = document.getElementById('delivery-date');
+      if (type === 'qr') {
+        list.innerHTML = `
+          <li>Mobile-first café menu page with categories &amp; search</li>
+          <li>Permanent QR code for tables &amp; counter (never needs reprinting)</li>
+          <li>Instant price, item availability ("Sold Out"), and seasonal special updates</li>
+          <li>Location, opening hours, and direct WhatsApp / call button</li>
+        `;
+        delivery.textContent = 'Within 5 days after receiving final menu, prices, and photos + advance payment.';
+      } else {
+        list.innerHTML = `
+          <li>Mobile-first QR menu with categories, search &amp; item cart</li>
+          <li>Dine-in (table number) &amp; takeaway ordering from customer's phone</li>
+          <li>Live Barista Counter Display (KDS) showing incoming tickets in real time</li>
+          <li>One-click order status flow: Pending → Preparing → Ready → Completed</li>
+        `;
+        delivery.textContent = 'Within 10–14 days after receiving final menu, prices, photos, and counter workflow sign-off + advance payment.';
+      }
+    }
+  </script>
+</body>
+</html>

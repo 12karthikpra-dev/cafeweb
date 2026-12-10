@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibes Café - Barista Kitchen Display System (KDS)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Montserrat', sans-serif; }
+    .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+    @keyframes flashNew {
+      0% { box-shadow: 0 0 0 0 rgba(239, 110, 34, 0.8); transform: scale(1.02); }
+      70% { box-shadow: 0 0 0 14px rgba(239, 110, 34, 0); transform: scale(1); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 110, 34, 0); transform: scale(1); }
+    }
+    .new-ticket-flash { animation: flashNew 1.4s ease-out 2; }
+  </style>
+</head>
+<body class="bg-[#191914] text-[#fcf9f1] min-h-screen flex flex-col">
+  <!-- Top Bar -->
+  <header class="bg-[#271310] border-b border-[#3e2723] px-6 py-4 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-50">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-[#ef6e22] text-white flex items-center justify-center font-bold shadow-md">
+        ☕
+      </div>
+      <div>
+        <h1 class="text-base font-bold text-white flex items-center gap-2">
+          <span>Vibes Café Kitchen Display</span>
+          <span class="bg-emerald-950 border border-emerald-600 text-emerald-400 text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live Counter KDS
+          </span>
+        </h1>
+        <p class="text-xs text-[#a1887f]">Barista Real-time Order Station</p>
+      </div>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="flex items-center gap-1.5 bg-[#1b0b08] p-1.5 rounded-xl border border-[#3e2723]">
+      <button onclick="setFilter('all')" id="tab-all" class="filter-tab px-3 py-1 rounded-lg text-xs font-semibold bg-[#ef6e22] text-white">All Orders</button>
+      <button onclick="setFilter('pending')" id="tab-pending" class="filter-tab px-3 py-1 rounded-lg text-xs font-semibold text-[#a1887f] hover:text-white">Pending</button>
+      <button onclick="setFilter('preparing')" id="tab-preparing" class="filter-tab px-3 py-1 rounded-lg text-xs font-semibold text-[#a1887f] hover:text-white">Preparing</button>
+      <button onclick="setFilter('ready')" id="tab-ready" class="filter-tab px-3 py-1 rounded-lg text-xs font-semibold text-[#a1887f] hover:text-white">Ready</button>
+    </div>
+
+    <!-- Right Controls -->
+    <div class="flex items-center gap-3">
+      <button onclick="loadOrders()" class="bg-[#3e2723] hover:bg-[#4e342e] text-white px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 transition-colors">
+        <span class="material-symbols-outlined text-sm">refresh</span>
+        <span>Refresh</span>
+      </button>
+      <a href="/home" class="text-xs text-[#d7ccc8] hover:text-white underline">Customer Site</a>
+    </div>
+  </header>
+
+  <!-- Live Incoming Toast Banner -->
+  <div id="liveBanner" class="hidden bg-[#ef6e22] text-white px-6 py-2.5 text-xs font-bold flex items-center justify-center gap-2 shadow-lg">
+    <span class="material-symbols-outlined text-base">notifications_active</span>
+    <span id="liveBannerText">New order received at the counter!</span>
+  </div>
+
+  <!-- Orders Grid -->
+  <main class="flex-1 p-6 max-w-7xl mx-auto w-full">
+    <div id="loading" class="text-center py-16 text-[#a1887f]">
+      <span class="material-symbols-outlined text-4xl animate-spin text-[#ef6e22] mb-2">progress_activity</span>
+      <p class="text-sm">Connecting to barista stream...</p>
+    </div>
+
+    <div id="emptyState" class="hidden text-center py-20 bg-[#271310]/50 border border-[#3e2723] rounded-2xl">
+      <span class="material-symbols-outlined text-5xl text-[#a1887f] mb-3">check_circle</span>
+      <h3 class="text-lg font-bold text-white mb-1">Kitchen Queue Clear!</h3>
+      <p class="text-xs text-[#a1887f]">All tickets for this filter have been fulfilled.</p>
+    </div>
+
+    <div id="ordersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </main>
+
+  <script>
+    let currentFilter = 'all';
+    let allOrders = [];
+    let latestNewOrderId = null;
+
+    async function loadOrders() {
+      try {
+        const res = await fetch('/api/orders');
+        const data = await res.json();
+        if (data.success) {
+          allOrders = data.orders || [];
+          renderOrders();
+        }
+      } catch (e) {
+        console.error('Failed to load orders:', e);
+      } finally {
+        document.getElementById('loading').classList.add('hidden');
+      }
+    }
+
+    function setFilter(status) {
+      currentFilter = status;
+      document.querySelectorAll('.filter-tab').forEach(t => {
+        t.className = 'filter-tab px-3 py-1 rounded-lg text-xs font-semibold text-[#a1887f] hover:text-white';
+      });
+      document.getElementById('tab-' + status).className = 'filter-tab px-3 py-1 rounded-lg text-xs font-semibold bg-[#ef6e22] text-white';
+      renderOrders();
+    }
+
+    function showLiveBanner(text) {
+      const banner = document.getElementById('liveBanner');
+      const label = document.getElementById('liveBannerText');
+      label.textContent = text;
+      banner.classList.remove('hidden');
+      setTimeout(() => banner.classList.add('hidden'), 6000);
+    }
+
+    function renderOrders() {
+      const container = document.getElementById('ordersGrid');
+      const empty = document.getElementById('emptyState');
+      container.innerHTML = '';
+
+      const filtered = currentFilter === 'all'
+        ? allOrders
+        : allOrders.filter(o => o.status === currentFilter);
+
+      if (filtered.length === 0) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      filtered.forEach(order => {
+        const card = document.createElement('div');
+        const isNew = latestNewOrderId && order.id === latestNewOrderId;
+        const statusColors = {
+          pending: 'border-amber-500/60 bg-[#2b1f14]',
+          preparing: 'border-blue-500/50 bg-[#162235]',
+          ready: 'border-emerald-500/50 bg-[#11291f]',
+          completed: 'border-stone-700 bg-[#1c1c17] opacity-60',
+          cancelled: 'border-red-800 bg-[#281313] opacity-60'
+        };
+
+        const statusBadges = {
+          pending: '<span class="bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">Pending</span>',
+          preparing: '<span class="bg-blue-500/20 text-blue-300 border border-blue-500/30 text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">Preparing</span>',
+          ready: '<span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">Ready</span>',
+          completed: '<span class="bg-stone-500/20 text-stone-300 border border-stone-500/30 text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">Completed</span>',
+          cancelled: '<span class="bg-red-500/20 text-red-300 border border-red-500/30 text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">Cancelled</span>'
+        };
+
+        const itemsHtml = (order.items || []).map(it => `
+          <div class="flex justify-between items-start py-1.5 border-b border-[#3e2723]/40 text-xs">
+            <span class="font-semibold text-white">
+              <span class="text-[#ef6e22] font-bold mr-1.5">${it.quantity || 1}x</span> ${it.name}
+              ${it.modifier ? `<span class="block text-[11px] text-[#a1887f] ml-4 font-normal">${it.modifier}</span>` : ''}
+            </span>
+            <span class="text-[#d7ccc8] font-mono">$${((it.price || 0) * (it.quantity || 1)).toFixed(2)}</span>
+          </div>
+        `).join('');
+
+        card.className = `border rounded-2xl p-5 shadow-lg flex flex-col justify-between transition-all ${statusColors[order.status] || 'border-[#3e2723] bg-[#271310]'} ${isNew ? 'ring-2 ring-[#ef6e22] new-ticket-flash' : ''}`;
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <span class="text-xs font-mono font-bold text-white bg-black/40 px-2 py-1 rounded-md">#${order.order_number || order.id}</span>
+                <span class="text-[11px] text-[#a1887f] ml-2">${order.order_type === 'dine-in' ? '🍽️ ' + (order.table_number || 'Dine-in') : '🛍️ Takeaway'}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${isNew ? '<span class="bg-[#ef6e22] text-white text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">NEW</span>' : ''}
+                ${statusBadges[order.status] || ''}
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <h4 class="font-bold text-sm text-white">${order.customer_name}</h4>
+              <p class="text-[11px] text-[#a1887f]">${order.created_at || 'Just now'}</p>
+            </div>
+
+            <div class="space-y-1 mb-4">
+              ${itemsHtml}
+            </div>
+
+            ${order.notes ? `
+              <div class="bg-black/30 p-2.5 rounded-xl border border-amber-500/20 text-[11px] text-amber-200 mb-4">
+                <span class="font-bold text-amber-400">Note:</span> ${order.notes}
+              </div>
+            ` : ''}
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-3 pt-3 border-t border-[#3e2723]">
+              <span class="text-xs text-[#a1887f]">Total Ticket</span>
+              <span class="text-sm font-bold font-mono text-[#ef6e22]">$${parseFloat(order.total_amount || 0).toFixed(2)}</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              ${order.status === 'pending' ? `
+                <button onclick="updateOrderStatus(${order.id}, 'preparing')" class="col-span-2 bg-[#ef6e22] hover:bg-[#d85d18] text-white py-2 rounded-xl text-xs font-bold transition-colors">Start Preparing</button>
+              ` : ''}
+              ${order.status === 'preparing' ? `
+                <button onclick="updateOrderStatus(${order.id}, 'ready')" class="col-span-2 bg-emerald-600 hover:bg-emerald-500 text-white py-2 rounded-xl text-xs font-bold transition-colors">Mark Ready</button>
+              ` : ''}
+              ${order.status === 'ready' ? `
+                <button onclick="updateOrderStatus(${order.id}, 'completed')" class="col-span-2 bg-stone-700 hover:bg-stone-600 text-white py-2 rounded-xl text-xs font-bold transition-colors">Fulfill & Complete</button>
+              ` : ''}
+              ${order.status === 'completed' ? `
+                <div class="col-span-2 text-center text-xs text-stone-400 py-1">Order Complete ✓</div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    async function updateOrderStatus(orderId, newStatus) {
+      try {
+        const res = await fetch(`/api/orders/${orderId}/status`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: newStatus })
+        });
+        if (res.ok) {
+          loadOrders();
+        }
+      } catch (e) {
+        console.error('Failed to update order status:', e);
+      }
+    }
+
+    function handleIncomingEvent(parsed) {
+      if (parsed && parsed.type === 'new_order' && parsed.data) {
+        latestNewOrderId = parsed.data.id;
+        showLiveBanner(`New Order #${parsed.data.order_number} from ${parsed.data.customer_name} (${parsed.data.table_number || parsed.data.order_type})!`);
+        loadOrders();
+      } else if (parsed && parsed.type === 'order_status_updated') {
+        loadOrders();
+      }
+    }
+
+    function connectEvents() {
+      const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+
+      // Supabase Realtime broadcast channel (works on Netlify + production)
+      import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')
+        .then(({ createClient }) => {
+          const client = createClient(
+            'https://dxidezunxbjijwcdjosa.supabase.co',
+            'sb_publishable_W7mkg44fRMaUZGvj_7jeHw_mJT5vNf8',
+            { auth: { persistSession: false } }
+          );
+          client
+            .channel('kds-orders')
+            .on('broadcast', { event: 'new_order' }, (msg) => {
+              handleIncomingEvent({ type: 'new_order', data: msg.payload });
+            })
+            .on('broadcast', { event: 'order_status_updated' }, (msg) => {
+              handleIncomingEvent({ type: 'order_status_updated', data: msg.payload });
+            })
+            .subscribe();
+        })
+        .catch(() => {});
+
+      if (isLocal) {
+        try {
+          const evtSource = new EventSource('/api/events');
+          evtSource.onmessage = function(event) {
+            try {
+              handleIncomingEvent(JSON.parse(event.data));
+            } catch (err) {
+              loadOrders();
+            }
+          };
+        } catch (e) {}
+      }
+
+      // Reliable polling backup for counter display
+      setInterval(loadOrders, 4000);
+    }
+
+    loadOrders();
+    connectEvents();
+  </script>
+</body>
+</html>

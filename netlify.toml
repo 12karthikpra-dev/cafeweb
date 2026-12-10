@@ -1,0 +1,91 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://dxidezunxbjijwcdjosa.supabase.co/functions/v1/vibes-api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/"
+  to = "/home_vibes_caf/code.html"
+  status = 200
+
+[[redirects]]
+  from = "/home"
+  to = "/home_vibes_caf/code.html"
+  status = 200
+
+[[redirects]]
+  from = "/menu"
+  to = "/menu_vibes_caf/code.html"
+  status = 200
+
+[[redirects]]
+  from = "/about"
+  to = "/about_vibes_caf/code.html"
+  status = 200
+
+[[redirects]]
+  from = "/branches"
+  to = "/branches_vibes_caf/code.html"
+  status = 200
+
+[[redirects]]
+  from = "/gallery"
+  to = "/gallery_vibes_caf/code.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact_vibes_caf/code.html"
+  status = 200
+
+[[redirects]]
+  from = "/reviews"
+  to = "/reviews_vibes_caf/code.html"
+  status = 200
+
+[[redirects]]
+  from = "/login"
+  to = "/login_vibes_caf/code.html"
+  status = 200
+
+[[redirects]]
+  from = "/worker"
+  to = "/worker_dashboard_vibes_caf/code.html"
+  status = 200
+
+[[redirects]]
+  from = "/worker-dashboard"
+  to = "/worker_dashboard_vibes_caf/code.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin_dashboard_vibes_caf/code.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin-dashboard"
+  to = "/admin_dashboard_vibes_caf/code.html"
+  status = 200
+
+[[redirects]]
+  from = "/portfolio"
+  to = "/portfolio/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/quote"
+  to = "/portfolio/quote.html"
+  status = 200
+
+[[redirects]]
+  from = "/outreach"
+  to = "/portfolio/outreach-tracker.html"
+  status = 200

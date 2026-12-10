@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karthik — Websites for Small Businesses</title>
+  <meta name="description" content="I build and maintain websites for small businesses. Mobile menus, QR ordering, booking pages, and ongoing updates handled." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-warm: #f2ece2;
+      --ink: #1e1916;
+      --muted: #5c534c;
+      --border: #e5ddd0;
+      --accent: #c85224;
+      --accent-dark: #a64019;
+      --wa: #18794e;
+      --wa-dark: #12613d;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      line-height: 1.15;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top bar */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .nav-cta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--wa);
+      text-decoration: none;
+      padding: 7px 14px;
+      border: 1px solid rgba(24, 121, 78, 0.25);
+      border-radius: 999px;
+      background: rgba(24, 121, 78, 0.06);
+      transition: background 0.15s ease;
+    }
+    .nav-cta:hover { background: rgba(24, 121, 78, 0.12); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.35rem);
+      max-width: 760px;
+      margin-bottom: 18px;
+    }
+    .hero-sub {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 0 28px;
+    }
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 14px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .hero-points span::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Section labels */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .section-head h2 {
+      font-size: 24px;
+    }
+    .section-head p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Featured Vibes Demo */
+    .featured-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(30, 25, 22, 0.05);
+      margin-bottom: 44px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .badge-concept {
+      background: #fff3eb;
+      color: var(--accent-dark);
+      border: 1px solid #f5cdb6;
+    }
+    .badge-neutral {
+      background: var(--surface-warm);
+      color: var(--muted);
+    }
+    .featured-card h3 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .featured-desc {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 700px;
+      margin: 0 0 22px;
+    }
+
+    .video-wrap {
+      background: #1c1c17;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #3e2723;
+      margin-bottom: 18px;
+    }
+    .video-wrap video {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 480px;
+      background: #1c1c17;
+    }
+
+    .thumbs-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .thumb-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .thumb-box img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 8px;
+      display: block;
+    }
+    .thumb-caption {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .pill {
+      font-size: 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    /* Range Projects (LAYR & StrataGrid AI) */
+    .range-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 52px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 20px rgba(30, 25, 22, 0.04);
+    }
+    .project-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+      background: #1a1a1a;
+    }
+    .project-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .project-body h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    .project-body p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .project-meta {
+      font-size: 12px;
+      color: var(--ink);
+      font-weight: 600;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Maintenance / How I work */
+    .support-strip {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 28px;
+      margin-bottom: 48px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .support-item h4 {
+      font-size: 15px;
+      margin: 0 0 6px;
+      font-weight: 700;
+    }
+    .support-item p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Bottom WhatsApp CTA */
+    .cta-box {
+      background: var(--ink);
+      color: #fcf9f1;
+      border-radius: 22px;
+      padding: 40px 28px;
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .cta-box h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+    .cta-box p {
+      color: #cfc6bc;
+      max-width: 520px;
+      margin: 0 auto 24px;
+      font-size: 15px;
+    }
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25d366;
+      color: #0b2917;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.25);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .wa-btn:hover {
+      background: #2ee171;
+      transform: translateY(-1px);
+    }
+    .wa-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #a89e94;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 0 40px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 720px) {
+      .hero { padding: 40px 0 32px; }
+      .featured-card { padding: 18px; }
+      .thumbs-grid, .range-grid, .support-strip {
+        grid-template-columns: 1fr;
+      }
+      .section-head {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>Karthik</span>
+      </a>
+      <!-- Replace wa.me/?text=... with wa.me/91YOURNUMBER?text=... when publishing -->
+      <a class="nav-cta" href="https://wa.me/?text=Hi%20Karthik%2C%20I%27d%20like%20to%20discuss%20a%20website%20for%20my%20business." target="_blank" rel="noopener">
+        WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <span class="eyebrow">Web Design &amp; Ongoing Support</span>
+      <h1>I build and maintain websites for small businesses.</h1>
+      <p class="hero-sub">
+        Fast, mobile-friendly websites that customers can actually use on their phone — plus simple ongoing updates so your prices, photos, and menus never go stale.
+      </p>
+      <div class="hero-points">
+        <span>Mobile QR menus &amp; ordering</span>
+        <span>Easy price &amp; seasonal updates</span>
+        <span>Hosting &amp; maintenance included</span>
+      </div>
+    </section>
+
+    <!-- Featured Project: Vibes Café -->
+    <div class="section-head">
+      <h2>Featured Café Demo</h2>
+      <p>Built to show how phone ordering reaches the counter</p>
+    </div>
+
+    <article class="featured-card">
+      <div class="badge-row">
+        <span class="badge badge-concept">Concept Project</span>
+        <span class="badge badge-neutral">Mobile Menu · QR Ordering · Counter Screen</span>
+      </div>
+      <h3>Vibes Café — Mobile Menu &amp; Counter Order Flow</h3>
+      <p class="featured-desc">
+        A concept website built for a local café. Customers scan a table QR code on their phone, browse categories, place a dine-in or takeaway order, and the ticket appears live on the barista's screen at the counter.
+      </p>
+
+      <div class="video-wrap">
+        <video controls playsinline preload="metadata" poster="/portfolio/assets/vibes-barista.png">
+          <source src="/portfolio/assets/vibes-cafe-30s-demo.mp4" type="video/mp4" />
+          Your browser does not support video playback.
+        </video>
+      </div>
+
+      <div class="thumbs-grid">
+        <div class="thumb-box">
+          <img src="/portfolio/assets/vibes-phone.png" alt="Vibes Café mobile phone menu and order confirmation" />
+          <div class="thumb-caption">Customer phone: picks coffee &amp; places order</div>
+        </div>
+        <div class="thumb-box">
+          <img src="/portfolio/assets/vibes-barista.png" alt="Vibes Café live barista counter kitchen display" />
+          <div class="thumb-caption">Counter screen: new order pops up immediately for the barista</div>
+        </div>
+      </div>
+
+      <div class="feature-pills">
+        <span class="pill">Permanent QR menu</span>
+        <span class="pill">Instant price &amp; item updates</span>
+        <span class="pill">Live counter ticket queue</span>
+        <span class="pill">Table booking &amp; reviews</span>
+      </div>
+    </article>
+
+    <!-- Additional Range Examples -->
+    <div class="section-head">
+      <h2>More Work (Technical Range)</h2>
+      <p>Interactive web apps &amp; real-time dashboards I've built</p>
+    </div>
+
+    <section class="range-grid">
+      <article class="project-card">
+        <img class="project-img" src="/portfolio/assets/layr-preview.webp" alt="LAYR interior space planning web app" />
+        <div class="project-body">
+          <div class="badge-row">
+            <span class="badge badge-neutral">Interactive Web App</span>
+          </div>
+          <h3>LAYR</h3>
+          <p>
+            An interior space planning and design application where users upload a room, preview furniture layouts, and explore architectural styles right in the browser.
+          </p>
+          <div class="project-meta">Shows: Custom UI, visual editors, clean customer experience</div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <img class="project-img" src="/portfolio/assets/stratagrid-preview.jpg" alt="StrataGrid AI operations center dashboard" />
+        <div class="project-body">
+          <div class="badge-row">
+            <span class="badge badge-neutral">Real-Time Data Platform</span>
+          </div>
+          <h3>StrataGrid AI</h3>
+          <p>
+            A predictive traffic orchestration and road-health intelligence dashboard combining live spatial grids, weather inputs, and cooperative route balancing.
+          </p>
+          <div class="project-meta">Shows: Live dashboards, maps, backend APIs &amp; reliability</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- What Small Businesses Get -->
+    <section class="support-strip">
+      <div class="support-item">
+        <h4>Start with what you need</h4>
+        <p>Whether it's just a mobile QR menu or full counter ordering, we start small and practical.</p>
+      </div>
+      <div class="support-item">
+        <h4>No tech headaches</h4>
+        <p>Send new prices, photos, or seasonal specials on WhatsApp — I handle the updates.</p>
+      </div>
+      <div class="support-item">
+        <h4>Clear pricing upfront</h4>
+        <p>One-time setup fee separate from monthly maintenance, with delivery dates agreed in writing.</p>
+      </div>
+    </section>
+
+    <!-- WhatsApp CTA -->
+    <section class="cta-box">
+      <h2>Want something like this for your shop or café?</h2>
+      <p>
+        Tell me what takes the most time today — updating menus, answering phone orders, or helping customers find you — and I'll show you a simple option.
+      </p>
+      <!-- Replace wa.me/?text=... with wa.me/91YOURNUMBER?text=... before sharing publicly -->
+      <a class="wa-btn" href="https://wa.me/?text=Hi%20Karthik%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20website%20for%20my%20business." target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.97 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
+        </svg>
+        <span>Discuss your website on WhatsApp</span>
+      </a>
+      <div class="wa-note">Tip before publishing: add your WhatsApp number after <code>wa.me/</code> in this link.</div>
+    </section>
+  </main>
+
+  <footer>
+    Karthik · Websites &amp; Maintenance for Small Businesses
+  </footer>
+
+</body>
+</html>

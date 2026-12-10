@@ -39,6 +39,7 @@ function configureSharedMiddlewares(appInstance) {
   appInstance.use('/login_vibes_caf', express.static(path.resolve(__dirname, '../login_vibes_caf')));
   appInstance.use('/worker_dashboard_vibes_caf', express.static(path.resolve(__dirname, '../worker_dashboard_vibes_caf')));
   appInstance.use('/admin_dashboard_vibes_caf', express.static(path.resolve(__dirname, '../admin_dashboard_vibes_caf')));
+  appInstance.use('/portfolio', express.static(path.resolve(__dirname, '../portfolio')));
 
   // Shared API Endpoints
   appInstance.use('/api/auth', authRouter);
@@ -102,6 +103,18 @@ customerApp.get(['/worker', '/worker-dashboard'], (req, res) => {
 
 customerApp.get(['/admin', '/admin-dashboard'], (req, res) => {
   res.sendFile(path.resolve(__dirname, '../admin_dashboard_vibes_caf/code.html'));
+});
+
+customerApp.get('/portfolio', (req, res) => {
+  res.sendFile(path.resolve(__dirname, '../portfolio/index.html'));
+});
+
+customerApp.get('/quote', (req, res) => {
+  res.sendFile(path.resolve(__dirname, '../portfolio/quote.html'));
+});
+
+customerApp.get('/outreach', (req, res) => {
+  res.sendFile(path.resolve(__dirname, '../portfolio/outreach-tracker.html'));
 });
 
 // Customer Fallback 404
