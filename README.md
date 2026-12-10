@@ -19,9 +19,9 @@ npm run seed
 npm start
 ```
 
-- Customer Website: `http://localhost:3000`
-- Barista KDS: `http://localhost:3001/worker`
-- Admin Hub: `http://localhost:3001/admin`
+- Customer Website: `https://vibes-cafe-demo.netlify.app/`
+- Barista KDS: `[http://localhost:3001/worker](https://vibes-cafe-demo.netlify.app/worker`
+- Admin Hub: `https://vibes-cafe-demo.netlify.app/admin`
 
 ## Demo Credentials
 
