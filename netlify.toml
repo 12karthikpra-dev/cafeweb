@@ -76,11 +76,6 @@
   status = 200
 
 [[redirects]]
-  from = "/portfolio"
-  to = "/portfolio/index.html"
-  status = 200
-
-[[redirects]]
   from = "/quote"
   to = "/portfolio/quote.html"
   status = 200
